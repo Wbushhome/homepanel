@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0e1a" />
+<title>Centrum Aplikacji</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-0: #0a0e1a;
+    --bg-1: #0f1424;
+    --bg-2: #161c30;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+    --text: #eef1f7;
+    --text-dim: #a4adc2;
+    --text-mute: #6b7490;
+    --accent: #d4a574;     /* ciepły bursztyn */
+    --accent-2: #5b8def;   /* niebieski */
+    --accent-3: #9b7cc4;   /* ametystowy */
+    --danger: #e57373;
+    --ok: #6fcf97;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.6), 0 10px 30px -10px rgba(0,0,0,0.4);
+    --shadow-md: 0 10px 30px -10px rgba(0,0,0,0.5);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html, body{height:100%;}
+  body{
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg-0);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+  }
+
+  /* Tło atmosferyczne */
+  body::before{
+    content:"";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(900px 600px at 12% -10%, rgba(212,165,116,0.18), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgba(91,141,239,0.14), transparent 60%),
+      radial-gradient(700px 700px at 50% 110%, rgba(155,124,196,0.12), transparent 60%);
+    pointer-events:none;
+    z-index: 0;
+  }
+  body::after{
+    content:"";
+    position: fixed; inset:0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.05;
+    pointer-events:none;
+    mix-blend-mode: overlay;
+    z-index: 0;
+  }
+
+  .display{ font-family: 'Fraunces', Georgia, serif; font-optical-sizing:auto; letter-spacing:-0.02em;}
+
+  /* ================= EKRAN LOGOWANIA ================= */
+  .login-shell{
+    position: relative;
+    z-index: 1;
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 24px;
+  }
+  .login-card{
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 40px 36px 32px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .login-card::before{
+    content:"";
+    position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(135deg, rgba(212,165,116,0.08), transparent 40%);
+  }
+  .brand-mark{
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 28px;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .brand-dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .login-title{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .login-title em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .login-sub{
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .field{ margin-bottom: 16px; position:relative;}
+  .field label{
+    display:block;
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .field input{
+    width: 100%;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .field input:focus{
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(0,0,0,0.35);
+    box-shadow: 0 0 0 4px rgba(212,165,116,0.12);
+  }
+  .btn-primary{
+    width: 100%;
+    margin-top: 8px;
+    background: linear-gradient(180deg, #e8b885, #c89860);
+    color: #1a1209;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s, filter .2s;
+    box-shadow: 0 6px 20px -6px rgba(212,165,116,0.5);
+  }
+  .btn-primary:hover{ transform: translateY(-1px); filter: brightness(1.05);}
+  .btn-primary:active{ transform: translateY(0); }
+  .login-error{
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: rgba(229,115,115,0.08);
+    border: 1px solid rgba(229,115,115,0.25);
+    color: #ffb8b8;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    display: none;
+  }
+  .login-error.show{ display: block; animation: shake .35s; }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+  }
+  .login-foot{
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--text-mute);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  /* ================= DASHBOARD ================= */
+  .app-shell{
+    position: relative;
+    z-index: 1;
+    min-height: 100vh; min-height: 100dvh;
+    display: none;
+    flex-direction: column;
+  }
+  .app-shell.visible{ display: flex; }
+
+  .topbar{
+    padding: 22px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10,14,26,0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .topbar-brand{
+    display:flex; align-items:center; gap:12px;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .topbar-brand .brand-dot{ width:9px; height:9px; }
+  .logout-btn{
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--text-dim);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    display:flex; align-items:center; gap:8px;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .logout-btn:hover{ color: var(--text); border-color: var(--accent); background: rgba(212,165,116,0.06); }
+  .logout-btn svg{ width:14px; height:14px; }
+
+  .hero{
+    padding: 60px 32px 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow{
+    color: var(--text-mute);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero-title{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+  .hero-title em{ font-style: italic; color: var(--accent); }
+  .hero-sub{
+    color: var(--text-dim);
+    font-size: clamp(15px, 2vw, 17px);
+    max-width: 560px;
+  }
+
+  .tiles-wrap{
+    padding: 24px 32px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .tiles{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 22px;
+  }
+  @media (max-width: 900px){
+    .tiles{ grid-template-columns: 1fr; gap: 16px; }
+    .topbar{ padding: 16px 20px; }
+    .hero{ padding: 40px 20px 20px; }
+    .tiles-wrap{ padding: 16px 20px 40px; }
+  }
+
+  .tile{
+    position: relative;
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 28px 26px 26px;
+    min-height: 240px;
+    overflow: hidden;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .tile::before{
+    content:"";
+    position:absolute; inset:0;
+    background: var(--tile-glow, radial-gradient(circle at 30% 0%, rgba(212,165,116,0.18), transparent 55%));
+    opacity: 0.7;
+    transition: opacity .35s;
+    pointer-events:none;
+  }
+  .tile:hover{
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.22);
+    box-shadow: var(--shadow-lg);
+  }
+  .tile:hover::before{ opacity: 1; }
+  .tile:hover .tile-arrow{ transform: translate(4px,-4px); opacity: 1; }
+  .tile:hover .tile-icon{ transform: scale(1.04); }
+
+  .tile-icon{
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display:grid; place-items:center;
+    margin-bottom: 22px;
+    background: var(--icon-bg, linear-gradient(135deg, rgba(212,165,116,0.25), rgba(212,165,116,0.05)));
+    border: 1px solid var(--icon-border, rgba(212,165,116,0.3));
+    color: var(--icon-color, #f0c896);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    position: relative;
+  }
+  .tile-icon svg{ width: 28px; height:28px; stroke-width: 1.6; }
+
+  .tile-name{
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .tile-desc{
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: auto;
+    padding-bottom: 24px;
+    position: relative;
+  }
+  .tile-foot{
+    display:flex; align-items:center; justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .tile-tag{
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    font-weight: 500;
+  }
+  .tile-arrow{
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display:grid; place-items:center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    opacity: 0.7;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s;
+  }
+  .tile-arrow svg{ width:14px; height:14px; }
+
+  /* Tile color variants */
+  .tile.t-amber{
+    --tile-glow: radial-gradient(circle at 30% 0%, rgba(212,165,116,0.22), transparent 55%);
+    --icon-bg: linear-gradient(135deg, rgba(212,165,116,0.28), rgba(212,165,116,0.06));
+    --icon-border: rgba(212,165,116,0.35);
+    --icon-color: #f0c896;
+  }
+  .tile.t-blue{
+    --tile-glow: radial-gradient(circle at 30% 0%, rgba(91,141,239,0.22), transparent 55%);
+    --icon-bg: linear-gradient(135deg, rgba(91,141,239,0.28), rgba(91,141,239,0.06));
+    --icon-border: rgba(91,141,239,0.35);
+    --icon-color: #a3c0ff;
+  }
+  .tile.t-violet{
+    --tile-glow: radial-gradient(circle at 30% 0%, rgba(155,124,196,0.22), transparent 55%);
+    --icon-bg: linear-gradient(135deg, rgba(155,124,196,0.28), rgba(155,124,196,0.06));
+    --icon-border: rgba(155,124,196,0.35);
+    --icon-color: #d2bbe8;
+  }
+
+  /* Animacja wejścia */
+  .reveal{ opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .reveal.d1{ animation-delay: .05s; }
+  .reveal.d2{ animation-delay: .15s; }
+  .reveal.d3{ animation-delay: .25s; }
+  .reveal.d4{ animation-delay: .35s; }
+  .reveal.d5{ animation-delay: .45s; }
+  @keyframes rise{
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .footer-note{
+    text-align: center;
+    color: var(--text-mute);
+    font-size: 12px;
+    padding: 24px 20px 30px;
+  }
+  .footer-note span{ color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- =============== LOGIN =============== -->
+<div class="login-shell" id="loginScreen">
+  <div class="login-card reveal d1">
+    <div class="brand-mark">
+      <div class="brand-dot"></div>
+      <span>Centrum Aplikacji</span>
+    </div>
+
+    <h1 class="login-title">Witaj <em>ponownie</em></h1>
+    <p class="login-sub">Zaloguj się, aby uzyskać dostęp do panelu aplikacji.</p>
+
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="loginUser">Login</label>
+        <input id="loginUser" name="username" type="text" autocomplete="username" required spellcheck="false" />
+      </div>
+      <div class="field">
+        <label for="loginPass">Hasło</label>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-primary">Wejdź do panelu</button>
+      <div class="login-error" id="loginError">Nieprawidłowy login lub hasło.</div>
+    </form>
+
+    <div class="login-foot">Dostęp tylko dla autoryzowanych użytkowników</div>
+  </div>
+</div>
+
+<!-- =============== DASHBOARD =============== -->
+<div class="app-shell" id="appScreen">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-dot"></div>
+      <span>Centrum Aplikacji</span>
+    </div>
+    <button class="logout-btn" id="logoutBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Wyloguj
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow reveal d1">Panel aplikacji</div>
+    <h1 class="hero-title reveal d2">Twoje narzędzia, <em>w jednym miejscu</em></h1>
+    <p class="hero-sub reveal d3">Wybierz aplikację, której potrzebujesz. Wszystko, co używasz na co dzień, dostępne jednym kliknięciem — z każdego urządzenia.</p>
+  </section>
+
+  <main class="tiles-wrap">
+    <div class="tiles">
+
+      <a class="tile t-amber reveal d3" href="https://wbushhome.github.io/refundacjetest/" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <!-- ikona: refundacja / paragon ze strzałką -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2V11"/>
+            <path d="M8 8h6"/><path d="M8 12h4"/>
+            <circle cx="18" cy="6" r="3.5"/>
+            <path d="M16.5 6h3"/><path d="M18 4.5l-1.5 1.5L18 7.5"/>
+          </svg>
+        </div>
+        <h3 class="tile-name">Refundacje</h3>
+        <p class="tile-desc">Zarządzanie refundacjami i rozliczeniami klientów. Szybki dostęp do dokumentacji zwrotów.</p>
+        <div class="tile-foot">
+          <span class="tile-tag">Aplikacja · 01</span>
+          <div class="tile-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="tile t-blue reveal d4" href="https://wbushhome.github.io/por/" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <!-- ikona: porównywarka / dwa słupki -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <rect x="7" y="11" width="3" height="7" rx="0.5"/>
+            <rect x="13" y="6" width="3" height="12" rx="0.5"/>
+            <path d="M19 9l-2 2-2-2"/>
+            <path d="M11 14l-2-2-2 2"/>
+          </svg>
+        </div>
+        <h3 class="tile-name">Porównywarka</h3>
+        <p class="tile-desc">Porównuj ceny, oferty i parametry w czasie rzeczywistym. Szybkie decyzje zakupowe i sprzedażowe.</p>
+        <div class="tile-foot">
+          <span class="tile-tag">Aplikacja · 02</span>
+          <div class="tile-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="tile t-violet reveal d5" href="https://wbushhome.github.io/druk/" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <!-- ikona: drukarka / dokument -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 3 18 3 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8" rx="1"/>
+            <path d="M9 18h6"/>
+          </svg>
+        </div>
+        <h3 class="tile-name">Druk Rezerwacji</h3>
+        <p class="tile-desc">Generowanie i drukowanie potwierdzeń rezerwacji w kilka sekund. Gotowe szablony do wydruku.</p>
+        <div class="tile-foot">
+          <span class="tile-tag">Aplikacja · 03</span>
+          <div class="tile-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <div class="footer-note">Sesja aktywna · <span id="userTag">użytkownik</span></div>
+</div>
+
+<script>
+/* =====================================================================
+   KONFIGURACJA LOGOWANIA
+   ---------------------------------------------------------------------
+   Aby zmienić login i hasło:
+   1. W konsoli przeglądarki (F12 → Console) wpisz:
+        await sha256('twoje_nowe_haslo')
+   2. Skopiuj wynik (długi ciąg znaków).
+   3. Wklej go poniżej w miejsce PASSWORD_HASH.
+   4. Zmień USERNAME na wybrany login.
+   ---------------------------------------------------------------------
+   DOMYŚLNE DANE (ZMIEŃ JE NATYCHMIAST!):
+     Login:  admin
+     Hasło:  admin123
+   ===================================================================== */
+const USERNAME = "admin";
+const PASSWORD_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"; // sha256 of "admin123"
+
+// Wystawiamy sha256 do konsoli, żeby łatwo zmieniać hasło
+async function sha256(text){
+  const buf = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+window.sha256 = sha256;
+
+const loginScreen = document.getElementById("loginScreen");
+const appScreen   = document.getElementById("appScreen");
+const loginForm   = document.getElementById("loginForm");
+const loginError  = document.getElementById("loginError");
+const userTag     = document.getElementById("userTag");
+
+function showApp(user){
+  loginScreen.style.display = "none";
+  appScreen.classList.add("visible");
+  userTag.textContent = user;
+}
+function showLogin(){
+  appScreen.classList.remove("visible");
+  loginScreen.style.display = "grid";
+  document.getElementById("loginUser").value = "";
+  document.getElementById("loginPass").value = "";
+}
+
+// Sprawdź sesję
+const SESSION_KEY = "appLauncherSession_v1";
+const savedSession = sessionStorage.getItem(SESSION_KEY);
+if (savedSession) {
+  showApp(savedSession);
+}
+
+loginForm.addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  loginError.classList.remove("show");
+
+  const u = document.getElementById("loginUser").value.trim();
+  const p = document.getElementById("loginPass").value;
+
+  if (!u || !p) {
+    loginError.textContent = "Podaj login i hasło.";
+    loginError.classList.add("show");
+    return;
+  }
+
+  const hash = await sha256(p);
+  if (u === USERNAME && hash === PASSWORD_HASH){
+    sessionStorage.setItem(SESSION_KEY, u);
+    showApp(u);
+  } else {
+    loginError.textContent = "Nieprawidłowy login lub hasło.";
+    loginError.classList.add("show");
+    document.getElementById("loginPass").value = "";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  sessionStorage.removeItem(SESSION_KEY);
+  showLogin();
+});
+</script>
+</body>
+</html>
